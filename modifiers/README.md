@@ -17,6 +17,7 @@ Modifier types, a concurrency-safe registry and the built-in modifiers used by [
 | `remove_bad_symbols`    | `string`, pointers to `string`    | Removes control, format (bidi, zero width, tag) and separator characters        |
 | `remove_empty_elements` | `[]string`, `[]*string`           | Drops nil and blank elements                                                    |
 | `collapse_spaces`       | `string`, pointers to `string`    | Replaces each run of white space with one ASCII space; does not trim            |
+| `slug(sep=-;max=N)`     | `string`, pointers to `string`    | Transliterates to ASCII words, optionally limited to N bytes                    |
 | `truncate(max=N)`       | `string`, pointers to `string`    | Keeps at most N runes, never splitting a character                              |
 | `digits_only`           | `string`, pointers to `string`    | Keeps the ASCII digits 0-9                                                      |
 | `email`                 | `string`, pointers to `string`    | Trims and lower-cases the domain after the last `@`; does not validate          |
@@ -33,6 +34,29 @@ keeps a zero width joiner between two emoji and the tags of the RGI subdivision 
 empties a string made only of removed characters. A missing or invalid `max` makes `truncate` fail with `ErrInvalidParameter`, as do a
 missing or non-positive `unit` for `truncate_time` and `clamp` bounds that are absent, not numbers, outside the field type's range or out of
 order.
+
+## Slugs
+
+Use `normalize:"slug"` for hyphen-separated words, `normalize:"slug(sep=_;max=40)"` to customize the separator and length, or
+`modifiers.Slugify("Привет, Café!", "", -1)` for direct use. The example returns `privet-cafe`. An empty separator uses `-`. The optional tag
+parameter `max` must be a non-negative integer. In direct calls, a negative limit means unlimited length. The limit counts bytes, including
+separators, and keeps the longest prefix of whole words. If the first word exceeds the limit, the result is empty.
+
+Slugification applies Unicode NFKD and removes combining marks. It also folds common Latin letters such as `æ → ae`, `ø → o` and `ß → ss`.
+Runs of characters outside `a–z` and `0–9` after transliteration and lowercasing become a single separator between words.
+
+The Cyrillic mapping follows an [ICAO Doc 9303, Part 3](https://www.icao.int/publications/documents/9303_p3_cons_en.pdf) style.
+It uses fixed mappings across languages and word positions, with additional mappings for the full Kazakh alphabet. Uppercase and lowercase
+letters yield the same output.
+
+| Cyrillic letters                | ASCII equivalents               |
+|---------------------------------|---------------------------------|
+| а б в г д е ё ж з               | a b v g d e e zh z              |
+| и й к л м н о п р               | i i k l m n o p r               |
+| с т у ф х ц ч ш щ               | s t u f kh ts ch sh shch        |
+| ъ ы ь э ю я                     | ie y (omitted) e iu ia          |
+| ґ є і ї ў                       | g ie i i u                      |
+| ә ғ қ ң ө ұ ү һ                 | a g k n o u u h                 |
 
 ## Key types
 
@@ -57,7 +81,7 @@ order.
 
 ```go
 registry := modifiers.DefaultRegistry()
-err := registry.Register("slug", func(v reflect.Value, params map[string]string) modifiers.Result {
+err := registry.Register("join_words", func(v reflect.Value, params map[string]string) modifiers.Result {
 	return modifiers.ApplyString(v, func(s string) (string, bool) {
 		out := strings.Join(strings.Fields(s), params["sep"])
 		return out, out != s

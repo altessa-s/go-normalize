@@ -135,6 +135,7 @@ func newBuiltins() *Registry {
 		"remove_bad_symbols":    RemoveBadSymbols,
 		"remove_empty_elements": RemoveEmptyElements,
 		"collapse_spaces":       CollapseSpaces,
+		"slug":                  Slug,
 		"truncate":              Truncate,
 		"digits_only":           DigitsOnly,
 		"email":                 Email,
