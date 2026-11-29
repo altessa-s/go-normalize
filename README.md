@@ -55,6 +55,7 @@ fields.
 | `lowercase`             | Converts to lower case                                                    |
 | `uppercase`             | Converts to upper case                                                    |
 | `collapse_spaces`       | Replaces each run of white space with one ASCII space                     |
+| `slug`                   | Transliterates text to ASCII words with optional `sep` and `max`            |
 | `remove_bad_symbols`    | Removes control, bidirectional, zero width and other invisible characters |
 | `truncate(max=N)`       | Keeps at most N runes                                                     |
 | `digits_only`           | Keeps the ASCII digits 0-9                                                |
