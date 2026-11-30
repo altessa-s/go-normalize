@@ -52,7 +52,7 @@ func TestDefaultRegistryReturnsIndependentClones(t *testing.T) {
 	})
 
 	mine := modifiers.DefaultRegistry()
-	if err := mine.Register("slug", modifier); err != nil {
+	if err := mine.Register("custom", modifier); err != nil {
 		t.Fatal(err)
 	}
 
@@ -60,12 +60,12 @@ func TestDefaultRegistryReturnsIndependentClones(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if _, ok := mine.Get("slug"); !ok {
+	if _, ok := mine.Get("custom"); !ok {
 		t.Fatal("the clone lost its own registration")
 	}
 
 	other := modifiers.DefaultRegistry()
-	if _, ok := other.Get("slug"); ok {
+	if _, ok := other.Get("custom"); ok {
 		t.Fatal("a registration leaked into another default registry")
 	}
 

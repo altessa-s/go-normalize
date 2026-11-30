@@ -8,7 +8,7 @@
 // # Built-ins
 //
 // DefaultRegistry holds trim, lowercase, uppercase, nil_on_empty,
-// remove_bad_symbols, remove_empty_elements, collapse_spaces, truncate(max=N),
+// remove_bad_symbols, remove_empty_elements, collapse_spaces, slug(sep=-;max=N), truncate(max=N),
 // digits_only, email, nil_on_zero, empty_on_nil, dedupe, utc,
 // truncate_time(unit=U), clamp(min=A;max=B) and url.
 //
@@ -21,7 +21,7 @@
 // modifiers are meant to be registered during setup.
 //
 //	registry := modifiers.DefaultRegistry()
-//	if err := registry.Register("slug", slug); err != nil {
+//	if err := registry.Register("join_words", joinWords); err != nil {
 //		return err
 //	}
 //	err := normalize.NormalizeWithRegistry(&value, registry)

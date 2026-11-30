@@ -35,7 +35,7 @@ func ExampleNormalize() {
 func ExampleNormalizeWithRegistry() {
 	registry := modifiers.DefaultRegistry()
 
-	err := registry.Register("slug", func(v reflect.Value, params map[string]string) modifiers.Result {
+	err := registry.Register("join_words", func(v reflect.Value, params map[string]string) modifiers.Result {
 		return modifiers.ApplyString(v, func(s string) (string, bool) {
 			out := strings.Join(strings.Fields(s), params["sep"])
 			return out, out != s
@@ -47,7 +47,7 @@ func ExampleNormalizeWithRegistry() {
 	}
 
 	type Article struct {
-		Title string `normalize:"lowercase,slug(sep=-)"`
+		Title string `normalize:"lowercase,join_words(sep=-)"`
 	}
 
 	article := Article{Title: "  Hello  Normalize World "}
@@ -58,6 +58,22 @@ func ExampleNormalizeWithRegistry() {
 
 	fmt.Println(article.Title)
 	// Output: hello-normalize-world
+}
+
+func ExampleNormalize_slug() {
+	type Article struct {
+		Title string `normalize:"slug"`
+		ID    string `normalize:"slug(sep=_;max=11)"`
+	}
+
+	article := Article{Title: "Привет, Café!", ID: "Привет, Café! 2026"}
+	if err := normalize.Normalize(&article); err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Println(article.Title, article.ID)
+	// Output: privet-cafe privet_cafe
 }
 
 // Period is a CustomNormalizer: its Normalize method runs after its tagged
