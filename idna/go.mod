@@ -6,9 +6,9 @@ toolchain go1.27.5
 
 require (
 	github.com/altessa-s/go-normalize v0.2.0
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 )
 
-require golang.org/x/text v0.44.0 // indirect
+require golang.org/x/text v0.45.0 // indirect
 
 replace github.com/altessa-s/go-normalize => ../
