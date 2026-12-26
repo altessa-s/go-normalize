@@ -2,11 +2,11 @@ module github.com/altessa-s/go-normalize/text
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/altessa-s/go-normalize v0.2.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
 
 replace github.com/altessa-s/go-normalize => ../
