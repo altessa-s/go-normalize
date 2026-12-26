@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.5
 
 require (
-	github.com/altessa-s/go-normalize v0.2.0
+	github.com/altessa-s/go-normalize v0.2.1
 	golang.org/x/text v0.45.0
 )
 
